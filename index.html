@@ -357,12 +357,16 @@ header.site.is-floating:not(.is-scrolled) { background: rgba(22, 6, 3, 0.42); }
    a light one under the nav, a heavier one under the numbered list, which
    the portrait also fades into. */
 .hero { padding: 0; margin-top: calc(-1 * var(--nav-h)); }
+/* Full-bleed: the card always spans the whole window, but its content
+   keeps to the same 1440px column as the nav (1328px of content plus the
+   56px side padding), so on very wide screens the orange runs edge to edge
+   while the text stays where it is. The proof band below does the same. */
+:root { --hero-gutter: max(56px, calc((100% - 1328px) / 2)); }
 .hero-card {
   position: relative; isolation: isolate; overflow: hidden;
-  max-width: 1440px; margin: 0 auto;
   border-radius: 0 0 var(--hero-r) var(--hero-r);
   min-height: clamp(660px, 100svh, 900px);
-  padding: calc(var(--nav-h) + 48px) 56px 44px;
+  padding: calc(var(--nav-h) + 48px) var(--hero-gutter) 44px;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto;
   column-gap: 32px;
   color: #fff;
@@ -475,8 +479,8 @@ html:not(.avatar-3d) .hero-avatar { display: none; }
 /* ---------- shipped band ---------- */
 .proof-band {
   position: relative; z-index: 1;
-  max-width: 1440px; margin: calc(-1 * var(--hero-r)) auto 0;
-  padding: calc(var(--hero-r) + 38px) 56px 38px;
+  margin: calc(-1 * var(--hero-r)) 0 0;
+  padding: calc(var(--hero-r) + 38px) var(--hero-gutter) 38px;
   background: var(--surface);
   border-radius: 0 0 var(--hero-r) var(--hero-r);
   display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: center; gap: 32px;
@@ -1039,9 +1043,9 @@ footer.site a:hover { color: var(--accent-text); }
         <div class="shorts-head reveal">
           <div>
             <h3>Nook, a daily Shorts series for Nookflip</h3>
-            <p>One room rule per episode, taught by Nook, while the app makes over a real room. Posted every day to YouTube Shorts and TikTok.</p>
+            <p>One room rule per episode, taught by Nook, while the app makes over a real room. Posted every day as YouTube Shorts.</p>
           </div>
-          <div class="card-links"><a href="https://www.tiktok.com/@nookflip" target="_blank" rel="noopener">@nookflip on TikTok</a></div>
+          <div class="card-links"><a href="https://www.youtube.com/@ModlyAI1/shorts" target="_blank" rel="noopener">Watch on YouTube</a></div>
         </div>
         <div class="shorts-grid reveal stagger">
           <figure class="short-card" style="--i:0">
