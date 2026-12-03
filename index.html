@@ -608,6 +608,31 @@ section.tight { padding: 72px 0; }
 .video-meta .card-links { margin-top: 2px; }
 @media (max-width: 860px) { .video-grid { grid-template-columns: 1fr; } }
 
+/* one piece shown large: the vertical video beside how it was made */
+.video-feature {
+  margin-top: 64px; padding: 28px;
+  display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-r);
+}
+.video-feature-text h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 14px 0 10px; }
+.video-feature-text > p { color: var(--text-dim); margin: 0 0 18px; max-width: 62ch; }
+.feature-steps { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; max-width: 62ch; }
+.feature-steps li { position: relative; padding-left: 18px; color: var(--text-dim); font-size: 0.93rem; line-height: 1.55; }
+.feature-steps li::before {
+  content: ""; position: absolute; left: 0; top: 0.62em;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+}
+.feature-steps b { color: var(--text); font-weight: 600; }
+/* a second feature right after the first reads as a pair, video on the other side */
+.video-feature + .video-feature { margin-top: 24px; }
+.video-feature.is-flipped { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
+.video-feature.is-flipped .video-feature-media { order: 2; }
+@media (max-width: 860px) {
+  .video-feature, .video-feature.is-flipped { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+  .video-feature-media { width: 100%; max-width: 340px; margin: 0 auto; }
+  .video-feature.is-flipped .video-feature-media { order: 0; }
+}
+
 .shorts { margin-top: 64px; }
 .shorts-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap; margin-bottom: 22px; }
 .shorts-head h3 { font-size: 1.5rem; margin: 0 0 8px; }
@@ -986,9 +1011,9 @@ footer.site a:hover { color: var(--accent-text); }
   <section id="videos">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">Launch videos</span>
+        <span class="eyebrow">Videos</span>
         <h2>I make the videos, too.</h2>
-        <p>Every launch got its own video, scripted and produced by me, mostly in code rather than a timeline editor. ModlyAI's and Holdfast's explainers are React components rendered with Remotion.</p>
+        <p>Every launch got its own video, scripted and produced by me, mostly in code rather than a timeline editor. ModlyAI's and Holdfast's explainers are React components rendered with Remotion, and the two UGC ads below were built in Blender and Python.</p>
       </div>
 
       <div class="video-grid reveal stagger">
@@ -1037,6 +1062,48 @@ footer.site a:hover { color: var(--accent-text); }
             <div class="card-links"><a href="https://www.producthunt.com/products/nookflip" target="_blank" rel="noopener">Product Hunt</a><a href="#nookflip">About the app ↑</a></div>
           </figcaption>
         </figure>
+      </div>
+
+      <div class="video-feature reveal">
+        <figure class="short-card video-feature-media">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/ugc-cove-chair.jpg" width="720" height="1280" aria-label="Cove Chair UGC spec ad">
+            <source src="assets/videos/ugc-cove-chair.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Cove Chair</b>UGC spec ad · 0:23</figcaption>
+        </figure>
+        <div class="video-feature-text">
+          <span class="case-flag">Spec ad · fictional brand</span>
+          <h3>A 23-second UGC ad, built in code</h3>
+          <p>A vertical ad for the Cove Chair from Tuck &amp; Twill, a furniture brand I made up: an empty reading corner becomes a coffee spot the moment the chair drops in. Made start to finish on my own machine with no stock footage, through a Blender and Python pipeline run with Claude Code.</p>
+          <ul class="feature-steps">
+            <li><b>Set and product</b> modeled and animated in Blender from scripts: the room, the chair's squash-and-stretch drop, six camera moves, and a cool-to-warm light change.</li>
+            <li><b>A 3D presenter</b> who talks to camera, with mouth shapes, blinks, brow lifts and nods all computed from the voiceover audio.</li>
+            <li><b>Voiceover</b> from a local text-to-speech model, with captions hand-synced to its pauses.</li>
+            <li><b>Motion graphics and sound</b> generated in Python: kinetic captions, a 68 cm dimension line tracked to the chair, material callouts, the end card, and a synthesized sound effect for each.</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">ffmpeg</span><span class="tag">Claude Code</span></div>
+        </div>
+      </div>
+
+      <div class="video-feature is-flipped reveal">
+        <figure class="short-card video-feature-media">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/ugc-hair-peps.jpg" width="720" height="1280" aria-label="Hair Peps UGC test ad">
+            <source src="assets/videos/ugc-hair-peps.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Hair Peps</b>UGC test ad · 0:32</figcaption>
+        </figure>
+        <div class="video-feature-text">
+          <span class="case-flag">Hiring test · not an official Hair Peps ad</span>
+          <h3>A faceless phone-POV ad from one product photo</h3>
+          <p>A creative test for an e-commerce ad agency: an AI UGC ad for Hair Peps, a copper peptide scalp serum, made from the brand's product photo and meant to feel like real phone footage. Every shot is a 3D scene rendered in Blender and filmed like a handheld phone on a bathroom counter. Every claim comes from the packaging, with no regrowth promises.</p>
+          <ul class="feature-steps">
+            <li><b>The product from one photo:</b> box textures cut from the brand's image, the angled lid insert straightened with a homography, then rebuilt in Blender with its hinge, foam tray and eight glass vials.</li>
+            <li><b>A simulated phone camera</b> with handheld sway, focus hunting, rack focus and exposure drift, computed frame by frame.</li>
+            <li><b>The demo close-up:</b> about 85,000 hair strands with a wandering part, and a hand working serum along it, framed like a phone's 2x lens from above.</li>
+            <li><b>Graphics and sound:</b> callouts pinned to points tracked from the 3D cameras, captions synced to a local text-to-speech voiceover, and a score, foley and phone-mic treatment generated with numpy and ffmpeg.</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">numpy</span><span class="tag">ffmpeg</span></div>
+        </div>
       </div>
 
       <div class="shorts">
