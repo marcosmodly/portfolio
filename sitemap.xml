@@ -6,6 +6,10 @@
   </url>
 
   <url>
+    <loc>https://portfolio-ebon-pi-34.vercel.app/video</loc>
+  </url>
+
+  <url>
     <loc>https://portfolio-ebon-pi-34.vercel.app/modlyai.html</loc>
   </url>
 
@@ -27,6 +31,10 @@
 
   <url>
     <loc>https://portfolio-ebon-pi-34.vercel.app/resume.html</loc>
+  </url>
+
+  <url>
+    <loc>https://portfolio-ebon-pi-34.vercel.app/resume-video.html</loc>
   </url>
 
 </urlset>
