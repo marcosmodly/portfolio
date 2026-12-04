@@ -385,6 +385,7 @@ html:not(.avatar-3d) .hero-avatar { display: none; }
   list-style: none; margin: 40px 0 0; padding: 0;
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
 }
+@media (min-width: 1024px) { .hero-services.is-five { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .hero-services a { display: block; color: #fff; text-decoration: none; font-size: 0.95rem; }
 .hero-services .num { display: block; font-family: var(--display); font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; }
 .hero-services .num b { color: var(--accent); font-weight: 700; }
