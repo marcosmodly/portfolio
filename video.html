@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  document.documentElement.classList.add('js-reveal');
+  window.__revealFailsafe = setTimeout(function () {
+    document.documentElement.classList.remove('js-reveal');
+  }, 2500);
+</script>
+<title>King Joshua Marcos — AI Video Creator | 3D product ads and launch videos</title>
+<meta name="description" content="AI video creator. 3D product ads, UGC-style ads and launch videos built in Blender, Python and Remotion and directed with Claude Code, each shown beside how it was made.">
+<link rel="canonical" href="https://portfolio-ebon-pi-34.vercel.app/video">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat-700.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/hero/hero-duotone.avif" type="image/avif" fetchpriority="high">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-ebon-pi-34.vercel.app/video">
+<meta property="og:title" content="King Joshua Marcos — AI Video Creator">
+<meta property="og:description" content="3D product ads, UGC-style ads and launch videos built in Blender, Python and Remotion and directed with Claude Code, each shown beside how it was made.">
+<meta property="og:image" content="https://portfolio-ebon-pi-34.vercel.app/assets/og-video.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="King Joshua Marcos — AI Video Creator">
+<meta name="twitter:description" content="3D product ads, UGC-style ads and launch videos built in Blender, Python and Remotion and directed with Claude Code, each shown beside how it was made.">
+<meta name="twitter:image" content="https://portfolio-ebon-pi-34.vercel.app/assets/og-video.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "King Joshua Marcos",
+  "jobTitle": "AI Video Creator",
+  "url": "https://portfolio-ebon-pi-34.vercel.app/video",
+  "sameAs": ["https://www.linkedin.com/in/kjmarcos", "https://github.com/marcosmodly", "https://wellfound.com/u/king-joshua-marcos-1", "https://www.upwork.com/freelancers/~01eb6bf72decf8cd0c"]
+}
+</script>
+<script>
+/* Same theme and avatar bootstraps as index.html: they have to run before
+   first paint, so each page carries its own copy. */
+(function () {
+  try {
+    var stored = localStorage.getItem('theme');
+    document.documentElement.setAttribute('data-theme', stored === 'light' ? 'light' : 'dark');
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+</script>
+<script>
+(function () {
+  if (!('WebGLRenderingContext' in window)) return;
+  var html = document.documentElement;
+  html.classList.add('avatar-3d');
+  setTimeout(function () {
+    if (!html.classList.contains('avatar-ready')) html.classList.remove('avatar-3d');
+  }, 6000);
+})();
+</script>
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+
+<a class="skip-link" href="#top">Skip to content</a>
+
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="nav-row">
+    <a href="#top" class="nav-name">King Joshua Marcos</a>
+    <div class="nav-links">
+      <nav class="nav-primary" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#ads">Ads</a>
+        <a href="#explainers">Launch videos</a>
+        <a href="#process">Process</a>
+        <a href="resume-video.html">Resume</a>
+      </nav>
+      <a class="nav-icon-link" href="https://www.linkedin.com/in/kjmarcos" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a class="nav-icon-link" href="https://github.com/marcosmodly" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a class="nav-text-link" href="https://wellfound.com/u/king-joshua-marcos-1" target="_blank" rel="noopener" aria-label="Wellfound profile" title="Wellfound">Wellfound</a>
+      <a class="nav-text-link" href="https://www.upwork.com/freelancers/~01eb6bf72decf8cd0c" target="_blank" rel="noopener" aria-label="Upwork profile" title="Upwork">Upwork</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="true" title="Toggle dark mode">
+        <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      </button>
+      <a class="btn-pill nav-cta" href="#contact">Get in touch <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="mobile-menu-top">
+    <span class="nav-name">Menu</span>
+    <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu-links" aria-label="Mobile">
+    <a href="#about">About</a>
+    <a href="#ads">Ads</a>
+    <a href="#explainers">Launch videos</a>
+    <a href="#shorts">Shorts</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+    <a href="resume-video.html">Resume</a>
+    <a href="./">Developer portfolio</a>
+    <a href="https://www.linkedin.com/in/kjmarcos" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/marcosmodly" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://wellfound.com/u/king-joshua-marcos-1" target="_blank" rel="noopener">Wellfound</a>
+    <a href="https://www.upwork.com/freelancers/~01eb6bf72decf8cd0c" target="_blank" rel="noopener">Upwork</a>
+  </nav>
+</div>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<main id="top" tabindex="-1">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="heroSection">
+    <div class="hero-card">
+      <div class="hero-photo">
+        <picture>
+          <source srcset="assets/hero/hero-duotone.avif" type="image/avif">
+          <img src="assets/hero/hero-duotone.webp" width="1400" height="1581" alt="King Joshua Marcos, smiling, lit in orange" decoding="async" fetchpriority="high">
+        </picture>
+        <canvas class="hero-avatar" role="img" aria-label="A 3D animated version of King Joshua Marcos, smiling and waving"></canvas>
+      </div>
+
+      <div class="hero-intro">
+        <nav class="role-switch reveal" style="--i:0" aria-label="Switch portfolio"><a href="./">Full Stack Dev</a><a href="video.html" aria-current="page">AI Video Creator</a></nav>
+        <p class="hero-hello reveal" style="--i:0">Hey, I'm an</p>
+        <h1 class="hero-title reveal" style="--i:1"><span>AI Video</span> <span>Creator</span></h1>
+      </div>
+
+      <div class="hero-pitch reveal" style="--i:2">
+        <p class="lead">I make product ads and launch videos by writing them, so every note is a quick re-render.</p>
+        <p class="sub">3D product ads, UGC-style ads and launch explainers, built in Blender, Python and Remotion and directed with Claude Code.</p>
+        <div class="hero-actions">
+          <a href="#ads" class="btn-pill">Watch the ads <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a href="#process" class="btn-ghost">How I make them</a>
+        </div>
+      </div>
+
+      <ul class="hero-services reveal" style="--i:3" aria-label="What I make">
+        <li><a href="#ads"><span class="num"><b>#</b>01</span><span>3D Product Ads</span></a></li>
+        <li><a href="#ugc"><span class="num"><b>#</b>02</span><span>UGC-Style Ads</span></a></li>
+        <li><a href="#explainers"><span class="num"><b>#</b>03</span><span>Launch Explainers</span></a></li>
+        <li><a href="#shorts"><span class="num"><b>#</b>04</span><span>Shorts Series</span></a></li>
+      </ul>
+    </div>
+
+    <div class="proof-band">
+      <p class="proof-label">Made in code,<br>not on a timeline</p>
+      <ul class="proof-list">
+        <li><a href="#process"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>Blender</a></li>
+        <li><a href="#process"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 1 0 20z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Python</a></li>
+        <li><a href="#process"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3l14 9-14 9z"/></svg>Remotion</a></li>
+        <li><a href="#process"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="12" r="6" fill="currentColor"/></svg>ffmpeg</a></li>
+        <li><a href="#process"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16l-6.5 9L20 21H4l6.5-9z"/></svg>Claude Code</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="eyebrow">Behind the videos</span>
+          <h2 class="about-title">Every shot is code, so changing one is a re-render.</h2>
+        </div>
+        <div class="reveal">
+          <p class="about-lead">I came to video from software. The product, the set, the camera, the captions and the sound are all scripts, so a note changes a line instead of a whole edit.</p>
+          <div class="about-body">
+            <p>That's how one product photo becomes a 30-second 3D ad: the label lifted from the photo, the product rebuilt in Blender, the camera, ice or light simulated, and the type, grade and sound generated in Python. On the Red Bull ad, "I can't see the logo" took three rounds (fewer droplets, less ice, then less glare on the label), and each round was a small code change and a fresh render. I direct the build with Claude Code and check the frames against the brief: claims only from the packaging, the product accurate, and spec work labelled as spec.</p>
+          </div>
+          <div class="about-cta">
+            <small>Hiring for video, or need<br>an ad made?</small>
+            <a href="#contact" class="btn-pill is-accent">Get in touch <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats reveal stagger" aria-label="Video snapshot">
+        <div class="stat-card" style="--i:0"><b>4</b><span>product ads, rendered in Blender and finished in Python</span></div>
+        <div class="stat-card" style="--i:1"><b>4</b><span>launch videos for products I built and shipped</span></div>
+        <div class="stat-card" style="--i:2"><b>1</b><span>daily YouTube Shorts series with its own mascot</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCT ADS ============ -->
+  <section id="ads">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Product ads</span>
+        <h2>Product ads, built in 3D</h2>
+        <p>Two 3D spec ads and two UGC-style ads, each beside how it was made. Three started from a single product photo; the Cove Chair was modeled from scratch.</p>
+      </div>
+
+      <div class="video-feature reveal">
+        <figure class="short-card video-feature-media">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/spec-redbull-3d.jpg" width="720" height="1280" aria-label="Red Bull 3D spec ad">
+            <source src="assets/videos/spec-redbull-3d.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Red Bull</b>3D spec ad · 0:30</figcaption>
+        </figure>
+        <div class="video-feature-text">
+          <span class="case-flag">Spec ad · not affiliated with Red Bull</span>
+          <h3>A fast 3D can ad, cut to the beat</h3>
+          <p>A high-energy product edit built from one photo of a can: a drip breaks loose, ice rains onto a pile, the can plunges in super slow motion, then the ring-pull cracks. Every shot is a Blender scene written in Python, and all the copy is original, with no official slogans.</p>
+          <ul class="feature-steps">
+            <li><b>The can from one photo:</b> the label unwrapped from the image in Python, with the photo's water droplets wiped off so the logo reads, then wrapped on a modeled can with an animated ring-pull.</li>
+            <li><b>Ice and water, simulated:</b> 133 ice pieces settled with a physics sim, cubes that rain from a recorded simulation, condensation beads, and melt drops that swell on the cube edges and fall.</li>
+            <li><b>Cut to the track:</b> every cut on the 140 BPM beat grid, a plunge slowed to 4.5% speed, three whip transitions, and zoom pumps driven by kicks detected in the music.</li>
+            <li><b>Type, grade and sound:</b> kinetic type masked behind the can's silhouette, a navy-and-red grade with bloom, and synthesized ice clinks, can crack and fizz layered over the track.</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">ffmpeg</span><span class="tag">Claude Code</span></div>
+        </div>
+      </div>
+
+      <div class="video-feature is-flipped reveal">
+        <figure class="short-card video-feature-media">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/spec-lumiere-serum.jpg" width="720" height="1280" aria-label="Lumière serum spec film">
+            <source src="assets/videos/spec-lumiere-serum.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Lumière</b>Spec concept film · 0:32</figcaption>
+        </figure>
+        <div class="video-feature-text">
+          <span class="case-flag">Spec concept film</span>
+          <h3>A slow luxury serum film</h3>
+          <p>The opposite brief to the Red Bull ad: the product holds your attention instead of you chasing it through fast cuts. A CGI film of a serum bottle built from one product photo, with nine slow camera moves, soft dissolves and an original score.</p>
+          <ul class="feature-steps">
+            <li><b>A procedural bottle:</b> frosted glass that turns milkier toward the base, the label typeset to the photo's measurements, a brushed aluminium cap, and 142 water beads kept off the printed type.</li>
+            <li><b>Slow, deliberate camera:</b> orbits, slides, pushes and crane moves at nearly constant speed, 3 to 5 seconds each, joined by cross-dissolves. The one speed ramp is a water drop that slows as it lets go.</li>
+            <li><b>Soft, moving light:</b> a warm late-afternoon sun through a window the camera never sees, drifting so its shadows cross the set over the film.</li>
+            <li><b>Type and score:</b> Garamond display type that fades in as its letter spacing settles, never over the product, and a score synthesized from scratch that builds to the end card.</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">ffmpeg</span></div>
+        </div>
+      </div>
+
+      <div id="ugc" class="video-feature reveal">
+        <figure class="short-card video-feature-media">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/ugc-hair-peps.jpg" width="720" height="1280" aria-label="Hair Peps UGC test ad">
+            <source src="assets/videos/ugc-hair-peps.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Hair Peps</b>UGC test ad · 0:32</figcaption>
+        </figure>
+        <div class="video-feature-text">
+          <span class="case-flag">Hiring test · not an official Hair Peps ad</span>
+          <h3>A faceless phone-POV ad from one product photo</h3>
+          <p>A creative test for an e-commerce ad agency: an AI UGC ad for Hair Peps, a copper peptide scalp serum, made from the brand's product photo and meant to feel like real phone footage. Every shot is a 3D scene rendered in Blender and filmed like a handheld phone on a bathroom counter. Every claim comes from the packaging, with no regrowth promises.</p>
+          <ul class="feature-steps">
+            <li><b>The product from one photo:</b> box textures cut from the brand's image, the angled lid insert straightened with a homography, then rebuilt in Blender with its hinge, foam tray and eight glass vials.</li>
+            <li><b>A simulated phone camera</b> with handheld sway, focus hunting, rack focus and exposure drift, computed frame by frame.</li>
+            <li><b>The demo close-up:</b> about 85,000 hair strands with a wandering part, and a hand working serum along it, framed like a phone's 2x lens from above.</li>
+            <li><b>Graphics and sound:</b> callouts pinned to points tracked from the 3D cameras, captions synced to a local text-to-speech voiceover, and a score, foley and phone-mic treatment generated with numpy and ffmpeg.</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">numpy</span><span class="tag">ffmpeg</span></div>
+        </div>
+      </div>
+
+      <div class="video-feature is-flipped reveal">
+        <figure class="short-card video-feature-media">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/ugc-cove-chair.jpg" width="720" height="1280" aria-label="Cove Chair UGC spec ad">
+            <source src="assets/videos/ugc-cove-chair.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Cove Chair</b>UGC spec ad · 0:23</figcaption>
+        </figure>
+        <div class="video-feature-text">
+          <span class="case-flag">Spec ad · fictional brand</span>
+          <h3>A 23-second UGC ad, built in code</h3>
+          <p>A vertical ad for the Cove Chair from Tuck &amp; Twill, a furniture brand I made up: an empty reading corner becomes a coffee spot the moment the chair drops in. Made start to finish on my own machine with no stock footage, through a Blender and Python pipeline run with Claude Code.</p>
+          <ul class="feature-steps">
+            <li><b>Set and product</b> modeled and animated in Blender from scripts: the room, the chair's squash-and-stretch drop, six camera moves, and a cool-to-warm light change.</li>
+            <li><b>A 3D presenter</b> who talks to camera, with mouth shapes, blinks, brow lifts and nods all computed from the voiceover audio.</li>
+            <li><b>Voiceover</b> from a local text-to-speech model, with captions hand-synced to its pauses.</li>
+            <li><b>Motion graphics and sound</b> generated in Python: kinetic captions, a 68 cm dimension line tracked to the chair, material callouts, the end card, and a synthesized sound effect for each.</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">ffmpeg</span><span class="tag">Claude Code</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LAUNCH VIDEOS ============ -->
+  <section id="explainers">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Launch videos</span>
+        <h2>Launch videos for my own products</h2>
+        <p>Every launch got its own video. ModlyAI's and Holdfast's explainers are React components rendered with Remotion, and the Marketing Skill and Nookflip videos are walked through by their mascots.</p>
+      </div>
+
+      <div class="video-grid reveal stagger">
+        <figure class="video-card" style="--i:0">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/modlyai-explainer.jpg" width="1280" height="720" aria-label="ModlyAI product explainer">
+            <source src="assets/videos/modlyai-explainer.mp4" type="video/mp4">
+            <track kind="captions" src="assets/videos/modlyai-explainer.vtt" srclang="en" label="English">
+          </video>
+          <figcaption class="video-meta">
+            <h3>ModlyAI <span class="len">Explainer · 0:57</span></h3>
+            <p>Built in Remotion from the real widget UI and the demo catalog. It plays under the hero on modlyai.tech.</p>
+            <div class="card-links"><a href="https://modlyai.tech" target="_blank" rel="noopener">Live site</a><a href="modlyai.html">Case study →</a></div>
+          </figcaption>
+        </figure>
+
+        <figure class="video-card" style="--i:1">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/holdfast-explainer.jpg" width="1280" height="720" aria-label="Holdfast launch video">
+            <source src="assets/videos/holdfast-explainer.mp4" type="video/mp4">
+            <track kind="captions" src="assets/videos/holdfast-explainer.vtt" srclang="en" label="English">
+          </video>
+          <figcaption class="video-meta">
+            <h3>Holdfast <span class="len">Launch video · 1:12</span></h3>
+            <p>A narrated explainer made from a visual brief my own Marketing Skill wrote, rendered with Remotion. It sits under the hero on useholdfast.co.</p>
+            <div class="card-links"><a href="https://useholdfast.co" target="_blank" rel="noopener">Live site</a><a href="holdfast.html">Case study →</a></div>
+          </figcaption>
+        </figure>
+
+        <figure class="video-card" style="--i:2">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/marketing-skill-explainer.jpg" width="1280" height="720" aria-label="Marketing Skill explainer">
+            <source src="assets/videos/marketing-skill-explainer.mp4" type="video/mp4">
+          </video>
+          <figcaption class="video-meta">
+            <h3>Marketing Skill <span class="len">Explainer · 1:18</span></h3>
+            <p>What the plugin does in Claude Code, from a cited competitor brief to a repurposed post to a rendered video, and the 3D mascot that walks through it.</p>
+            <div class="card-links"><a href="https://github.com/marcosmodly/marketing-skill" target="_blank" rel="noopener">GitHub</a><a href="marketing-skill.html">Case study →</a></div>
+          </figcaption>
+        </figure>
+
+        <figure class="video-card" style="--i:3">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/nookflip-launch.jpg" width="1280" height="720" aria-label="Nookflip launch video">
+            <source src="assets/videos/nookflip-launch.mp4" type="video/mp4">
+          </video>
+          <figcaption class="video-meta">
+            <h3>Nookflip <span class="len">Product Hunt launch · 0:41</span></h3>
+            <p>Nook, the app's armchair mascot, walks through the fit check, the to-scale floor plan, the shopping list with prices, and a render of your own room.</p>
+            <div class="card-links"><a href="https://www.producthunt.com/products/nookflip" target="_blank" rel="noopener">Product Hunt</a><a href="./#nookflip">About the app →</a></div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="shorts" id="shorts">
+        <div class="shorts-head reveal">
+          <div>
+            <h3>Nook, a daily Shorts series for Nookflip</h3>
+            <p>One room rule per episode, taught by Nook, while the app makes over a real room. Posted every day as YouTube Shorts.</p>
+          </div>
+          <div class="card-links"><a href="https://www.youtube.com/@ModlyAI1/shorts" target="_blank" rel="noopener">Watch on YouTube</a></div>
+        </div>
+        <div class="shorts-grid reveal stagger">
+          <figure class="short-card" style="--i:0">
+            <video controls playsinline preload="none" data-solo poster="assets/videos/posters/nook-ep6-sofa-fits.jpg" width="720" height="1280" aria-label="Nook episode 6: will the sofa fit?">
+              <source src="assets/videos/nook-ep6-sofa-fits.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Will the sofa fit?</b>Episode 6 · 0:41</figcaption>
+          </figure>
+          <figure class="short-card" style="--i:1">
+            <video controls playsinline preload="none" data-solo poster="assets/videos/posters/nook-ep8-warm-vs-cool-light.jpg" width="720" height="1280" aria-label="Nook episode 8: warm versus cool light">
+              <source src="assets/videos/nook-ep8-warm-vs-cool-light.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Warm vs cool light</b>Episode 8 · 0:39</figcaption>
+          </figure>
+          <figure class="short-card" style="--i:2">
+            <video controls playsinline preload="none" data-solo poster="assets/videos/posters/nook-ep11-balanced-room.jpg" width="720" height="1280" aria-label="Nook episode 11: is your room balanced?">
+              <source src="assets/videos/nook-ep11-balanced-room.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Is your room balanced?</b>Episode 11 · 0:39</figcaption>
+          </figure>
+          <figure class="short-card" style="--i:3">
+            <video controls playsinline preload="none" data-solo poster="assets/videos/posters/nook-ep13-furniture-scale.jpg" width="720" height="1280" aria-label="Nook episode 13: furniture scale">
+              <source src="assets/videos/nook-ep13-furniture-scale.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Furniture scale</b>Episode 13 · 0:39</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Process</span>
+        <h2>From one photo to a finished ad</h2>
+        <p>How the ads on this page get made, from the brief to the last revision.</p>
+      </div>
+
+      <ol class="process-grid reveal stagger">
+        <li class="process-step" style="--i:0">
+          <span class="process-num">01</span>
+          <h3>Brief and script</h3>
+          <p>Hook, product, proof and call to action, with every claim taken from the packaging or the product itself. The script sets the shot list and the timing.</p>
+        </li>
+        <li class="process-step" style="--i:1">
+          <span class="process-num">02</span>
+          <h3>Build it in code</h3>
+          <p>The product, the set and the camera are Blender scripts: the label lifted from the photo, materials and lights, and physics for ice and water when a shot needs it.</p>
+        </li>
+        <li class="process-step" style="--i:2">
+          <span class="process-num">03</span>
+          <h3>Render and finish</h3>
+          <p>A Python pass adds the grade, kinetic type, tracked callouts and captions. Voiceover, when there is one, comes from a local text-to-speech model, and the sound effects are synthesized.</p>
+        </li>
+        <li class="process-step" style="--i:3">
+          <span class="process-num">04</span>
+          <h3>Revise by editing</h3>
+          <p>A note like "the logo can't be seen" becomes a change to the label or the light, then a re-render, so every revision stays consistent from the first frame to the last.</p>
+        </li>
+      </ol>
+
+      <div class="tool-groups reveal">
+        <div>
+          <p class="stack-row-label">In the pipeline</p>
+          <div class="tag-row"><span class="tag">Blender</span><span class="tag">Python</span><span class="tag">numpy</span><span class="tag">Pillow</span><span class="tag">Remotion</span><span class="tag">React</span><span class="tag">ffmpeg</span><span class="tag">Kokoro TTS</span><span class="tag">Claude Code</span></div>
+        </div>
+        <div>
+          <p class="stack-row-label">Also on hand</p>
+          <div class="tag-row"><span class="tag">Premiere Pro</span><span class="tag">Photoshop</span><span class="tag">Canva</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEVELOPER SIDE ============ -->
+  <section class="tight" id="software">
+    <div class="wrap">
+      <div class="crosslink-card reveal">
+        <div>
+          <span class="eyebrow">The other half</span>
+          <h2>I also build the products.</h2>
+          <p>The launch videos above are for software I built and run myself, from the database schema to the deploy. If the role leans technical, the developer side of this portfolio has the case studies.</p>
+        </div>
+        <a href="./" class="btn-pill">Developer portfolio <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2>Let's make<br>something.</h2>
+        </div>
+        <div class="contact-side">
+          <p>If you're hiring for video, need a product ad made, or want to work on something together, I'd love to hear from you.</p>
+          <div class="contact-actions">
+            <a href="mailto:marcosking1221@gmail.com" class="btn-pill">Email me <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          </div>
+          <span class="contact-email-inline">
+            <span class="contact-email-text" id="contactEmailText">marcosking1221@gmail.com</span>
+            <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="marcosking1221@gmail.com" aria-label="Copy email address" title="Copy email address">
+              <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="copy-email-label">Copy</span>
+            </button>
+            <span class="sr-only" aria-live="polite" id="copyEmailStatus"></span>
+          </span>
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/kjmarcos" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/marcosmodly" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://wellfound.com/u/king-joshua-marcos-1" target="_blank" rel="noopener">Wellfound</a>
+            <a href="https://www.upwork.com/freelancers/~01eb6bf72decf8cd0c" target="_blank" rel="noopener">Upwork</a>
+            <a href="resume-video.html">Resume</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <p>King Joshua Marcos · Built from scratch with HTML, CSS &amp; JavaScript.</p>
+  <nav aria-label="Elsewhere">
+    <a href="./">Developer portfolio</a>
+    <a href="https://www.linkedin.com/in/kjmarcos" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/marcosmodly" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://wellfound.com/u/king-joshua-marcos-1" target="_blank" rel="noopener">Wellfound</a>
+    <a href="https://www.upwork.com/freelancers/~01eb6bf72decf8cd0c" target="_blank" rel="noopener">Upwork</a>
+  </nav>
+</footer>
+
+<script src="assets/js/home.js"></script>
+<script type="module" src="assets/js/avatar.js" onerror="document.documentElement.classList.remove('avatar-3d')"></script>
+
+</body>
+</html>
