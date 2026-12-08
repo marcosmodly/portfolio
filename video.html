@@ -156,7 +156,7 @@
 
       <div class="hero-pitch reveal" style="--i:2">
         <p class="lead">I make product ads and launch videos by writing them, so every note is a quick re-render.</p>
-        <p class="sub">3D product ads, UGC-style ads and launch explainers, built in Blender, Python and Remotion and directed with Claude Code.</p>
+        <p class="sub">3D product ads, UGC-style ads and launch explainers, built in Blender, Python, Remotion and Google Flow, and directed with Claude Code.</p>
         <div class="hero-actions">
           <a href="#reel" class="btn-pill">Watch the reel <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           <a href="#ads" class="btn-ghost">See the ads</a>
@@ -214,10 +214,10 @@
       <div class="about-grid">
         <div class="reveal">
           <span class="eyebrow">Behind the videos</span>
-          <h2 class="about-title">Every shot is code, so changing one is a re-render.</h2>
+          <h2 class="about-title">Built in code, so a change is a re-render.</h2>
         </div>
         <div class="reveal">
-          <p class="about-lead">I came to video from software. The product, the set, the camera, the captions and the sound are all scripts, so a note changes a line instead of a whole edit.</p>
+          <p class="about-lead">I came to video from software. In my 3D work the product, the set, the camera, the captions and the sound are all scripts, so a note changes a line instead of a whole edit.</p>
           <div class="about-body">
             <p>That's how one product photo becomes a 30-second 3D ad: the label lifted from the photo, the product rebuilt in Blender, the camera, ice or light simulated, and the type, grade and sound generated in Python. On the Red Bull ad, "I can't see the logo" took three rounds (fewer droplets, less ice, then less glare on the label), and each round was a small code change and a fresh render. I direct the build with Claude Code and check the frames against the brief: claims only from the packaging, the product accurate, and spec work labelled as spec.</p>
           </div>
@@ -242,7 +242,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Product ads</span>
         <h2>Product ads, from 3D to AI video</h2>
-        <p>Two 3D spec ads and two UGC-style ads, each beside how it was made, plus three hooks tested on one of them. Three started from a single product photo; the Cove Chair was modeled from scratch. The last one is an ad replica made with AI video models.</p>
+        <p>Two 3D spec ads, three UGC-style ads and an ad replica, each beside how it was made, plus hook variations for two of them. The Pebble Lamp and the replica use AI video models; the rest are built in 3D.</p>
       </div>
 
       <div class="video-feature reveal">
@@ -288,6 +288,47 @@
       </div>
 
       <div id="ugc" class="video-feature reveal">
+        <figure class="short-card video-feature-media">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/ugc-pebble-lamp.jpg" width="720" height="1280" aria-label="Pebble Lamp AI UGC spec ad">
+            <source src="assets/videos/ugc-pebble-lamp.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Pebble Lamp</b>AI UGC spec ad · 0:27</figcaption>
+        </figure>
+        <div class="video-feature-text">
+          <span class="case-flag">Spec ad · fictional brand · AI-generated presenter</span>
+          <h3>An AI presenter, one lamp, 27 seconds</h3>
+          <p>An original UGC-style ad for the Pebble Lamp from Tuck &amp; Twill, a brand I made up. The presenter talks to camera, shows the three brightness levels and takes the lamp out to the balcony, with the same face, lamp and room across every shot.</p>
+          <ul class="feature-steps">
+            <li><b>Stills first:</b> one presenter image in Google Flow, then every other shot generated from it as a reference so she and the lamp stay consistent.</li>
+            <li><b>Video where it matters:</b> Veo clips for the talking lines and the tap; the brightness levels are three matched stills switched on the pauses in the voiceover.</li>
+            <li><b>One voice:</b> the lines between the talking shots are a local clone of her generated voice.</li>
+            <li><b>Cut in code:</b> a Python and ffmpeg script for the cuts, captions, tap clicks, a synthesized music bed and the end card.</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Google Flow</span><span class="tag">Python</span><span class="tag">ffmpeg</span><span class="tag">Claude Code</span></div>
+        </div>
+      </div>
+
+      <div class="video-feature is-flipped reveal">
+        <figure class="short-card video-feature-media">
+          <video controls playsinline preload="none" data-solo poster="assets/videos/posters/ugc-pebble-lamp-hooks.jpg" width="720" height="1280" aria-label="Three hooks for the Pebble Lamp ad, back to back">
+            <source src="assets/videos/ugc-pebble-lamp-hooks.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Pebble Lamp</b>Hook test · 0:16</figcaption>
+        </figure>
+        <div class="video-feature-text">
+          <span class="case-flag">Spec ad · fictional brand · AI-generated presenter</span>
+          <h3>Three openings for the same ad</h3>
+          <p>Three angles to test against each other in the first seconds, back to back.</p>
+          <ul class="feature-steps">
+            <li><b>A, confession:</b> "I stopped turning on the big light, and this little thing is why."</li>
+            <li><b>B, question:</b> "Why does one tiny lamp make my whole room look this good?"</li>
+            <li><b>C, problem first:</b> a flat ceiling-lit room that switches to lamplight, "if your room feels like a waiting room, check the ceiling light".</li>
+          </ul>
+          <div class="tag-row"><span class="tag">Google Flow</span><span class="tag">Python</span><span class="tag">ffmpeg</span></div>
+        </div>
+      </div>
+
+      <div class="video-feature reveal">
         <figure class="short-card video-feature-media">
           <video controls playsinline preload="none" data-solo poster="assets/videos/posters/ugc-hair-peps.jpg" width="720" height="1280" aria-label="Hair Peps UGC test ad">
             <source src="assets/videos/ugc-hair-peps.mp4" type="video/mp4">
